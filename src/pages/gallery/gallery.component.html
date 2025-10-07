@@ -1,0 +1,40 @@
+<section class="gallery-wrapper">
+  <div class="heading">
+    <span class="tag">GALLERY</span>
+    <h2>Explore Categories</h2>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card" *ngFor="let cat of categories" [routerLink]="cat.route">
+      <div class="img-box">
+        <img [src]="cat.img" [alt]="cat.name" />
+        <div class="overlay">
+          <h3>{{ cat.name }}</h3>
+          <p>View more</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-wrapper">
+  <div class="cta-box">
+    <h3>
+      "embark on your next adventure with us!"
+      <span>Air Asia Tour And Travels</span>
+    </h3>
+    <p>
+      "Discover Unforgettable Destinations, Exclusive Deals, and Seamless Travel Experiences. 
+      Book Now and Make Every Journey Memorable!"
+    </p>
+
+    <div class="cta-actions">
+      <button class="btn-call" (click)="callNow()">
+        <i class="fa fa-phone"></i> CALL US NOW : {{ phoneNumber }}
+      </button>
+
+      <button class="btn-whatsapp" (click)="whatsappNow()">
+        <i class="fa fa-whatsapp"></i> WHATSAPP NOW
+      </button>
+    </div>
+  </div>
+</section>

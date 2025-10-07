@@ -1,0 +1,54 @@
+<section class="packages-wrapper">
+  <div class="heading">
+    <span class="tag">PACKAGES</span>
+    <h2>Awesome Packages</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" *ngFor="let pkg of packages">
+      <div class="img-box">
+        <img [src]="pkg.img" [alt]="pkg.name" />
+      </div>
+
+      <!-- info row -->
+      <div class="info-row">
+        <span><i class="fa fa-map-marker"></i> {{ pkg.name }}</span>
+        <span><i class="fa fa-calendar"></i> {{ pkg.days }}</span>
+        <span><i class="fa fa-user"></i> {{ pkg.persons }}</span>
+      </div>
+
+      <!-- price & rating -->
+      <button class="btn-whatsapp1 width=20px" (click)="whatsappNow()">
+        <i class="fa"></i>Explore
+      </button>
+      <div class="stars">
+        <i *ngFor="let s of [].constructor(pkg.rating)" class="fa fa-star"></i>
+      </div>
+
+      <!-- description -->
+      <p class="desc">{{ pkg.desc }}</p>
+    </div>
+  </div>
+</section>
+<section class="cta-wrapper">
+  <div class="cta-box">
+    <h3>
+      "embark on your next adventure with us!"
+      <span>Air Asia Tour And Travels</span>
+    </h3>
+    <p>
+      "Discover Unforgettable Destinations, Exclusive Deals, and Seamless Travel Experiences.
+      Book Now and Make Every Journey Memorable!"
+    </p>
+
+    <div class="cta-actions">
+      <button class="btn-call" (click)="callNow()">
+        <i class="fa fa-phone"></i> CALL US NOW : {{ phoneNumber }}
+      </button>
+
+      <button class="btn-whatsapp" (click)="whatsappNow()">
+        <i class="fa fa-whatsapp"></i> WHATSAPP NOW
+      </button>
+    </div>
+  </div>
+</section>

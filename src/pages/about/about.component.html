@@ -1,0 +1,70 @@
+<section class="about-wrapper">
+  <div class="left-image">
+    <img src="images/nishat-bagh-2.jpg" alt="Kashmir garden" />
+  </div>
+
+  <div class="right-content">
+    <div class="kicker">
+      <span class="kicker-text">ABOUT US</span>
+      <span class="kicker-lines"><span></span><span></span></span>
+    </div>
+
+    <h1 class="title">
+      Welcome to
+      <span class="accent">Air Asia tour &amp; <br class="hide-on-desktop" /> travels</span>
+    </h1>
+
+    <p class="lead">
+      Founded with a passion for Kashmir's natural beauty and cultural diversity, Success Tour and Travels is a locally
+      owned and operated business committed to promoting sustainable tourism practices and supporting local communities.
+      With years of experience and a deep love for our homeland, we aim to share the essence of Kashmir through authentic
+      and memorable travel experiences.
+    </p>
+
+    <p class="lead">
+      We are dedicated to providing travelers with exceptional experiences that showcase the rich cultural heritage,
+      stunning landscapes, and warm hospitality of Kashmir.
+    </p>
+
+    <ul class="features">
+      <li>Handpicked Hotels</li>
+      <li>5 Star Accommodations</li>
+      <li>Latest Model Vehicles</li>
+      <li>24/7 Service</li>
+    </ul>
+  </div>
+</section>
+<section class="reviews-section background: url('images/car1.jpg') no-repeat center center/cover;
+">
+  <div class="overlay">
+    <div class="left">
+      <span class="brand">Air Asia Tour And Travels</span>
+      <h2>Thousands Of Happy Customer</h2>
+      <h1>{{ count }}+</h1>
+    </div>
+
+    <div class="right">
+      <h3 class="title">Happy Customer Reviews</h3>
+
+      <div class="review-card">
+        <div class="profile">
+          <div class="avatar">T</div>
+          <div class="info">
+            <h4>{{ reviews[currentReview].name }}</h4>
+            <small>{{ reviews[currentReview].date }}</small>
+          </div>
+        </div>
+        <div class="stars">
+          <span *ngFor="let star of getStars(reviews[currentReview].rating)">⭐</span>
+        </div>
+        <p>{{ reviews[currentReview].text }}</p>
+      </div>
+
+      <div class="controls">
+        <button (click)="prevReview()">&#10094;</button>
+        <button (click)="nextReview()">&#10095;</button>
+      </div>
+    </div>
+  </div>
+</section>
+

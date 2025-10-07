@@ -1,0 +1,143 @@
+<!-- Bootstrap Hero Carousel -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src=" images/houseboat-2.jpg" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src=" images/pahalgam.jpg" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src=" images/gurez-valley.jpg" class="d-block w-100" alt="Slide 3">
+    </div>
+    <div class="carousel-item">
+      <img src=" images/road.webp" class="d-block w-100" alt="Slide 4">
+    </div>
+    <div class="carousel-item">
+      <img src=" images/dal-3396109_1280.jpg.webp" class="d-block w-100" alt="Slide 5">
+    </div>
+    <div class="carousel-item">
+      <img src=" images/h1.jpg" class="d-block w-100" alt="Slide 6">
+    </div>
+     <div class="carousel-item">
+      <img src=" images/jammu-4.jpg.webp" class="d-block w-100" alt="Slide 6">
+    </div>
+     <div class="carousel-item">
+      <img src=" images/h2.jpg" class="d-block w-100" alt="Slide 6">
+    </div>
+     <div class="carousel-item">
+      <img src=" images/h3.jpg" class="d-block w-100" alt="Slide 6">
+    </div>
+      <div class="carousel-caption">
+        <h2>KASHMIR</h2>
+        <h3>A heaven for nature lovers</h3>
+        <a routerLink="/packages" class="btn btn-primary btn-lg">Explore Packages</a>
+        
+      </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Info Section -->
+
+<section class="destination-wrapper">
+  <div class="heading">
+    <span class="tag">DESTINATIONS</span>
+    <h2>Popular Destination</h2>
+  </div>
+<div class="container my-5">
+  <p class="para max-w-3xl mx-auto  mb-8">
+    Discover the breathtaking beauty of Kashmir with us. From the snow-capped peaks of Gulmarg 
+    and the serene Dal Lake in Srinagar, to the lush valleys of Pahalgam and Sonmarg, 
+    we bring you closer to nature, culture, and adventure. 
+    Whether you're planning a family holiday, honeymoon, or group trip, 
+    our tours are designed to make your journey unforgettable.
+  </p>
+</div>
+  <div class="grid-container">
+    <!-- Left big image -->
+    <div class="card big">
+      <div class="img-box">
+        <img src=" images/pahalgam.jpg" alt="Pahalgam" />
+        <span class="discount">30% OFF</span>
+        <span class="label">Pahalgam</span>
+      </div>
+    </div>
+
+    <!-- Right tall image -->
+    <div class="card big-vertical">
+      <div class="img-box">
+        <img src=" images/gulmarg-snow.jpg" alt="Gulmarg" />
+        <span class="discount">20% OFF</span>
+        <span class="label">Gulmarg</span>
+      </div>
+    </div>
+
+    <!-- Bottom left -->
+    <div class="card small">
+      <div class="img-box">
+        <img src=" images/gurez-2.jpg" alt="Gurez Valley" />
+        <span class="discount">25% OFF</span>
+        <span class="label">Gurez Valley</span>
+      </div>
+    </div>
+
+    <!-- Bottom right -->
+    <div class="card small">
+      <div class="img-box">
+        <img src=" images/doodhpathri.jpg" alt="Sonamarg" />
+        <span class="discount">35% OFF</span>
+        <span class="label">Sonamarg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="testimonials-section">
+  <div class="testimonial-header">
+    <p class="testimonial-label">TESTIMONIAL</p>
+    <h2>Our Clients Say!!!</h2>
+  </div>
+
+  <div class="testimonial-container">
+    <div 
+      class="testimonial-card" 
+      *ngFor="let testimonial of testimonials; let i = index"
+      [ngClass]="{ 
+        'active-highlight': i === activeIndex, 
+        'inactive-card': i !== activeIndex 
+      }"
+    >
+      <div class="client-avatar">
+        <img [src]="testimonial.imageSrc" [alt]="testimonial.name"> 
+      </div>
+      <h3 class="client-name">{{ testimonial.name }}</h3>
+      <p class="client-location">{{ testimonial.location }}</p>
+      <p class="client-quote">{{ testimonial.quote }}</p>
+    </div>
+  </div>
+
+  <div class="carousel-dots">
+    <span 
+      *ngFor="let dot of testimonials; let i = index" 
+      class="dot" 
+      [ngClass]="{'active-dot': i === activeIndex}"
+      (click)="setActiveTestimonial(i)"
+    ></span>
+  </div>
+</section>
+<button 
+  *ngIf="showScrollButton"
+  class="home-button"
+  (click)="scrollToTop()"
+  title="Go to top"
+>
+  <i class="fas fa-home"></i> 
+</button>
